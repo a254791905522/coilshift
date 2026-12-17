@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070914">
+    <meta name="color-scheme" content="dark">
+    <title>Privacy — Coilshift</title>
+    <meta name="description" content="Privacy note for Coilshift version 1.0.0. Offline snake-and-blocks runs, on-device best tables for Classic and Echo, and an App Store label that says data is not collected.">
+    <style>
+        :root {
+            --void: #070914;
+            --ink: #e7f4ff;
+            --mute: #9eb4d4;
+            --panel: #10182c;
+            --line: #2c446c;
+            --mint: #5dffc4;
+            --cyan: #5ad8ff;
+            --sunset: #ff8a3c;
+            --pink: #ff4f93;
+            --shadow: #02040c;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+            color: var(--ink);
+            background: var(--void);
+            background-image:
+                radial-gradient(ellipse 70% 36% at 50% -8%, rgba(90, 216, 255, 0.16), transparent 60%),
+                linear-gradient(rgba(93, 255, 196, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(93, 255, 196, 0.04) 1px, transparent 1px);
+            background-size: auto, 22px 22px, 22px 22px;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        ::selection { background: #145c4a; color: var(--mint); }
+
+        svg { display: block; }
+
+        a { color: var(--cyan); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -48px;
+            background: var(--mint);
+            color: var(--shadow);
+            padding: 8px 12px;
+            z-index: 30;
+            font-weight: 700;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(7, 9, 20, 0.92);
+            border-bottom: 2px solid var(--cyan);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--mint);
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            min-width: 0;
+        }
+
+        .brand svg { width: 36px; height: 36px; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a { color: var(--ink); text-decoration: none; }
+        .nav-links a:hover,
+        .nav-links a[aria-current="page"] { color: var(--cyan); }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 12px 16px;
+            border: 2px solid var(--mint);
+            background: var(--mint);
+            color: #062117;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0 var(--shadow);
+            white-space: nowrap;
+        }
+
+        .btn:hover { transform: translate(1px, 1px); box-shadow: 3px 3px 0 var(--shadow); }
+        .btn:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--shadow); }
+        .nav .btn { padding: 8px 12px; font-size: 0.75rem; }
+
+        .sheet {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 32px 22px 56px;
+        }
+
+        .status {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+
+        .status div {
+            border: 2px solid var(--line);
+            background: rgba(16, 24, 44, 0.9);
+            padding: 10px 8px;
+            text-align: center;
+        }
+
+        .status b {
+            display: block;
+            color: var(--mint);
+            font-size: 0.78rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .status span {
+            display: block;
+            margin-top: 4px;
+            color: var(--mute);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .frame {
+            border: 3px solid var(--cyan);
+            box-shadow: 0 0 0 6px #070914, 0 0 0 8px #1d3c34;
+            background: rgba(8, 16, 32, 0.94);
+            padding: 22px 18px 8px;
+        }
+
+        .frame-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            color: var(--cyan);
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: "Arial Black", Impact, sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.7rem);
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            line-height: 1.05;
+            color: var(--ink);
+            margin-bottom: 12px;
+        }
+
+        .deck { color: var(--mute); margin-bottom: 12px; }
+
+        .dated {
+            display: inline-block;
+            border: 2px solid var(--sunset);
+            color: var(--sunset);
+            padding: 3px 8px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .log { list-style: none; }
+
+        .log li {
+            display: grid;
+            grid-template-columns: 72px minmax(0, 1fr);
+            gap: 12px;
+            padding: 16px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .code {
+            color: var(--mint);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            font-size: 0.78rem;
+        }
+
+        h2 {
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 6px;
+        }
+
+        .log p { color: var(--mute); margin-bottom: 8px; }
+        .log p:last-child { margin-bottom: 0; }
+        .log a { font-weight: 700; }
+
+        .foot-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 16px;
+            border-top: 2px solid var(--mint);
+        }
+
+        .back {
+            color: var(--mint);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-bottom: 2px solid var(--mint);
+            font-size: 0.82rem;
+        }
+
+        footer {
+            max-width: 880px;
+            margin: 0 auto;
+            padding: 4px 22px 32px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--mute);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        footer a { color: var(--mint); text-decoration: none; }
+        footer a:hover { border-bottom: 2px solid var(--mint); }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 3px solid var(--sunset);
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            .status { grid-template-columns: 1fr 1fr; }
+            .log li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+            .nav, .sheet, footer { padding-left: 16px; padding-right: 16px; }
+            .brand { font-size: 0.78rem; letter-spacing: 0.08em; }
+            h1, .deck, .log p { overflow-wrap: anywhere; }
+            .frame { padding: 18px 14px 8px; }
+            .foot-row .btn { white-space: normal; text-align: center; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="28" r="18" fill="#ff8a3c"/>
+                    <circle cx="32" cy="28" r="18" fill="#ff4f93" opacity="0.35"/>
+                    <path d="M14 40c6-10 10-8 14-14 4 8 8 8 12 2 4 8 8 6 14 0" fill="none" stroke="#3dff6e" stroke-width="6" stroke-linecap="square"/>
+                    <rect x="40" y="22" width="10" height="8" fill="#5dffc4"/>
+                    <rect x="46" y="24" width="6" height="3" fill="#ff5a5a"/>
+                </svg>
+                Coilshift
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Overview</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="btn" href="https://apps.apple.com/us/app/coilshift-snake-blocks/id6847308559?uo=4" target="_blank" rel="noopener noreferrer">App Store</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="sheet" id="content">
+        <div class="status" aria-label="Practices described for version 1.0.0">
+            <div><b>Not collected</b><span>Store label</span></div>
+            <div><b>Offline</b><span>Runs stay local</span></div>
+            <div><b>No ads</b><span>None in 1.0.0</span></div>
+            <div><b>No account</b><span>No sign-in</span></div>
+        </div>
+
+        <article class="frame">
+            <p class="frame-bar"><span>Shift log · Privacy</span><span>Build 1.0.0</span></p>
+            <h1>The best table never leaves the phone.</h1>
+            <p class="deck">Coilshift is an offline snake-and-blocks game with two modes, Classic and Echo. This note says what version 1.0.0 does with a run, a tag, and a saved best. It matches the listing that ships with that build: no account, no ads, no in-app purchases, and an App Store privacy label that says data is not collected.</p>
+            <p class="dated">17 December 2026</p>
+
+            <ol class="log">
+                <li id="board">
+                    <span class="code">01 Board</span>
+                    <div>
+                        <h2>What a run is</h2>
+                        <p>You steer with a swipe or a stick, wrap around the edges, and avoid the tail and the stack. Grapes add 10 and lengthen the coil. A pepper triples speed for five seconds. Echo adds a cyan trail, about 1.8 seconds long, that tags falling blocks. The screen shows score, length, and either the current row or the tag count. That is the play this version describes.</p>
+                        <p>There is no name field, no email, and no sign-in. A tag is a point on a block, not an identity attached to a player.</p>
+                    </div>
+                </li>
+                <li id="tables">
+                    <span class="code">02 Tables</span>
+                    <div>
+                        <h2>Classic and Echo, kept apart</h2>
+                        <p>The title screen can show a best score. The store description says best runs are saved in separate record tables, one for each mode. Sound on or off, and which hand holds the stick, are controls on the same device. The listing does not describe those tables, or that stick side, being sent anywhere.</p>
+                        <p>If the app remembers a best or a setting, that memory belongs to the install. Remove the app and the install goes with it in the ordinary way. A backup made by Apple is a different copy, kept on Apple’s schedule.</p>
+                    </div>
+                </li>
+                <li id="trail">
+                    <span class="code">03 Trail</span>
+                    <div>
+                        <h2>Tags pay out as score</h2>
+                        <p>In Echo, each tagged block adds 30 points for every line removed in the next clear. Several rows clearing together can multiply that bonus. Line clears themselves pay on the printed scale: 100, 300, and 600 for one to three lines, then 1000, 1500, and 2100 for four to six.</p>
+                        <p>Those numbers are the round. They are not described as a message, a device identifier, or a record the publisher opens.</p>
+                    </div>
+                </li>
+                <li id="absent">
+                    <span class="code">04 Absent</span>
+                    <div>
+                        <h2>What 1.0.0 does not add</h2>
+                        <p>The store text rules out an account, advertising, and in-app purchases. Game Center is not enabled, so a best is not posted to an Apple leaderboard from this build. No ad network or analytics company is named here, because none is named for this version.</p>
+                        <p>A later build that adds a network feature, an account, or advertising needs a replacement note. The privacy label attached to the build on your device is the statement for that exact version. If it and this page diverge, this page should be rewritten to follow the label.</p>
+                    </div>
+                </li>
+                <li id="label">
+                    <span class="code">05 Label</span>
+                    <div>
+                        <h2>The App Store line</h2>
+                        <p>The developer indicates that Coilshift does not collect data from the app. Apple displays that indication as the developer’s and says Apple has not verified it. “Data Not Collected” is about information leaving the app for the developer. A best score that stays on the phone is a separate fact.</p>
+                    </div>
+                </li>
+                <li id="mark">
+                    <span class="code">06 Mark</span>
+                    <div>
+                        <h2>The name on the title screen</h2>
+                        <p>These two pages describe the game Coilshift. The name on the title screen, and the copyright line on the store, is LOOWZ. The pages use that product mark and the store link.</p>
+                        <p>They do not add a street address, a personal inbox, or another website.</p>
+                    </div>
+                </li>
+                <li id="younger">
+                    <span class="code">07 Younger</span>
+                    <div>
+                        <h2>Rated 4+</h2>
+                        <p>Apple rates Coilshift 4+. A younger player can start Classic or Echo without an account, a birthday, or a purchase prompt. This version has nothing to buy and no ad to tap.</p>
+                        <p>Taking the game off the device means deleting the app. Screen Time and Family Sharing, if you use them, belong to Apple.</p>
+                    </div>
+                </li>
+                <li id="apple">
+                    <span class="code">08 Apple</span>
+                    <div>
+                        <h2>Download, update, backup</h2>
+                        <p>Install, update, and refund questions go to Apple. The listing used here is free. It requires iOS 15.0 or later and names iPhone, iPad, and iPod touch. The game itself is not described as having a publisher login.</p>
+                        <p>A device backup can include the app’s local tables. This listing does not give the publisher a way to read that backup. Apple’s privacy policy covers Apple’s systems, including processing that may happen outside your country.</p>
+                    </div>
+                </li>
+                <li id="pages">
+                    <span class="code">09 Pages</span>
+                    <div>
+                        <h2>This site is two files</h2>
+                        <p>The introduction and this note are static pages. There is no form, no mailing list, and no box that submits a score, a tag layout, or an email. Opening a page is not the same as playing a run, and the game is not described as posting a board here.</p>
+                        <p>Whoever hosts the files may record that a browser requested one. That request log is not a Classic or Echo table. The store text is in English. So is this note.</p>
+                    </div>
+                </li>
+                <li id="ask">
+                    <span class="code">10 Ask</span>
+                    <div>
+                        <h2>When a privacy law lets you ask</h2>
+                        <p>Access, correction, and deletion apply to personal data a publisher actually holds. The label for this version says the developer does not collect data from the app, so there is no publisher file of your runs to search, export, or amend from here.</p>
+                        <p>Where a law such as the GDPR applies, it applies to personal data a controller has. This note states no legal basis for advertising or analytics, because version 1.0.0 is not described as doing either. A request about Coilshift cannot erase an Apple device backup. That copy is Apple’s to handle.</p>
+                    </div>
+                </li>
+                <li id="next">
+                    <span class="code">11 Next</span>
+                    <div>
+                        <h2>When this note is replaced</h2>
+                        <p>The date above belongs to this text and to version 1.0.0. If a later build collects data, shows ads, sells items, opens accounts, or turns Game Center on, this page is replaced and the date moves with the new text.</p>
+                    </div>
+                </li>
+                <li id="write">
+                    <span class="code">12 Write</span>
+                    <div>
+                        <h2>Through the store page</h2>
+                        <p>Questions about this note can go through the support route on the App Store product page for <a href="https://apps.apple.com/us/app/coilshift-snake-blocks/id6847308559?uo=4">Coilshift</a>. Leave Apple ID passwords out of anything you send. The game is not described as having an account password to reset.</p>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="foot-row">
+                <a class="back" href="index.html">Back to the well</a>
+                <a class="btn" href="https://apps.apple.com/us/app/coilshift-snake-blocks/id6847308559?uo=4" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <span>Coilshift</span>
+        <span>© LOOWZ</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>
